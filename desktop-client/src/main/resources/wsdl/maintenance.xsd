@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://soap.autocare.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.autocare.com/">
+
+<xs:element name="calculateMaintenanceCostByPeriod" type="tns:calculateMaintenanceCostByPeriod"/>
+
+<xs:element name="calculateMaintenanceCostByPeriodResponse" type="tns:calculateMaintenanceCostByPeriodResponse"/>
+
+<xs:element name="calculateTotalMaintenanceCost" type="tns:calculateTotalMaintenanceCost"/>
+
+<xs:element name="calculateTotalMaintenanceCostResponse" type="tns:calculateTotalMaintenanceCostResponse"/>
+
+<xs:element name="costSummary" type="tns:costSummary"/>
+
+<xs:element name="generateMaintenanceSummary" type="tns:generateMaintenanceSummary"/>
+
+<xs:element name="generateMaintenanceSummaryResponse" type="tns:generateMaintenanceSummaryResponse"/>
+
+<xs:element name="maintenanceSummary" type="tns:maintenanceSummary"/>
+
+<xs:element name="periodCostSummary" type="tns:periodCostSummary"/>
+
+<xs:complexType name="generateMaintenanceSummary">
+<xs:sequence>
+<xs:element name="vehicleId" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="generateMaintenanceSummaryResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:maintenanceSummary" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="maintenanceSummary">
+<xs:sequence>
+<xs:element name="vehicleId" type="xs:int"/>
+<xs:element name="brand" type="xs:string" minOccurs="0"/>
+<xs:element name="model" type="xs:string" minOccurs="0"/>
+<xs:element name="registrationNumber" type="xs:string" minOccurs="0"/>
+<xs:element name="maintenanceCount" type="xs:int"/>
+<xs:element name="totalCost" type="xs:decimal" minOccurs="0"/>
+<xs:element name="mostRecentMaintenanceDate" type="xs:string" minOccurs="0"/>
+<xs:element name="mostRecentMaintenanceCategory" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculateTotalMaintenanceCost">
+<xs:sequence>
+<xs:element name="vehicleId" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculateTotalMaintenanceCostResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:costSummary" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="costSummary">
+<xs:sequence>
+<xs:element name="vehicleId" type="xs:int"/>
+<xs:element name="maintenanceCount" type="xs:int"/>
+<xs:element name="totalCost" type="xs:decimal" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculateMaintenanceCostByPeriod">
+<xs:sequence>
+<xs:element name="vehicleId" type="xs:int"/>
+<xs:element name="startDate" type="xs:string" minOccurs="0"/>
+<xs:element name="endDate" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculateMaintenanceCostByPeriodResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:periodCostSummary" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="periodCostSummary">
+<xs:sequence>
+<xs:element name="vehicleId" type="xs:int"/>
+<xs:element name="startDate" type="xs:string" minOccurs="0"/>
+<xs:element name="endDate" type="xs:string" minOccurs="0"/>
+<xs:element name="maintenanceCount" type="xs:int"/>
+<xs:element name="totalCost" type="xs:decimal" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

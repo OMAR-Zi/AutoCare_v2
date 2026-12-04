@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="vehicle">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="brand">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="model">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string"><xs:minLength value="1"/></xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="registrationNumber">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:minLength value="2"/><xs:maxLength value="30"/><xs:pattern value="[A-Za-z0-9 -]+"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="year">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:int"><xs:minInclusive value="1886"/><xs:maxInclusive value="2100"/></xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="mileage">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:int"><xs:minInclusive value="0"/></xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="fuelType">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="Petrol"/><xs:enumeration value="Diesel"/><xs:enumeration value="Hybrid"/><xs:enumeration value="Electric"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="maintenances">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="maintenance" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="category" type="xs:string"/>
+                                        <xs:element name="description" type="xs:string"/>
+                                        <xs:element name="maintenanceDate" type="xs:date"/>
+                                        <xs:element name="mileage">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:int"><xs:minInclusive value="0"/></xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="cost">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:decimal"><xs:minInclusive value="0"/></xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="nextDueMileage" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:int"><xs:minInclusive value="0"/></xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="nextDueDate" type="xs:date" minOccurs="0"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

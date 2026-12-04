@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vehicle xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vehicle.xsd"
+         id="1">
+    <brand>Toyota</brand>
+    <model>Corolla</model>
+    <registrationNumber>ABC-101</registrationNumber>
+    <year>2021</year>
+    <mileage>18000</mileage>
+    <fuelType>Hybrid</fuelType>
+    <maintenances>
+        <maintenance id="1">
+            <category>Oil change</category>
+            <description>Replace engine oil and filter</description>
+            <maintenanceDate>2026-06-15</maintenanceDate>
+            <mileage>15200</mileage>
+            <cost>89.50</cost>
+            <nextDueMileage>21200</nextDueMileage>
+            <nextDueDate>2026-12-15</nextDueDate>
+        </maintenance>
+        <maintenance id="2">
+            <category>Brakes</category>
+            <description>Replace front brake pads</description>
+            <maintenanceDate>2026-09-20</maintenanceDate>
+            <mileage>17500</mileage>
+            <cost>240.00</cost>
+            <nextDueMileage>47500</nextDueMileage>
+            <nextDueDate>2028-09-20</nextDueDate>
+        </maintenance>
+        <maintenance id="3">
+            <category>Tires</category>
+            <description>Rotate tires and inspect pressure</description>
+            <maintenanceDate>2026-11-05</maintenanceDate>
+            <mileage>17900</mileage>
+            <cost>45.00</cost>
+        </maintenance>
+    </maintenances>
+</vehicle>

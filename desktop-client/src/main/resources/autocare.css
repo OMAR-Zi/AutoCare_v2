@@ -1,0 +1,52 @@
+.root {
+    -fx-font-family: "Segoe UI", "DejaVu Sans";
+    -fx-base: #f4f7fb;
+    -fx-background: #f4f7fb;
+}
+
+.tab-pane {
+    -fx-background-color: #f4f7fb;
+}
+
+.tab-header-area {
+    -fx-background-color: #ffffff;
+}
+
+.button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+}
+
+.button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.table-view {
+    -fx-background-radius: 8;
+    -fx-border-color: #dbe3ef;
+    -fx-border-radius: 8;
+}
+
+.text-area, .text-field {
+    -fx-background-radius: 8;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+}
+
+.dashboard-card {
+    -fx-background-color: white;
+    -fx-padding: 18;
+    -fx-spacing: 8;
+    -fx-pref-width: 280;
+    -fx-background-radius: 12;
+    -fx-border-color: #dbe3ef;
+    -fx-border-radius: 12;
+}
+
+.dashboard-value {
+    -fx-text-fill: #172554;
+    -fx-font-size: 24;
+    -fx-font-weight: bold;
+}
