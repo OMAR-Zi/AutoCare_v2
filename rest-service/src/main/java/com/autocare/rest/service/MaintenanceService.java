@@ -40,6 +40,8 @@ public class MaintenanceService {
     }
 
     public Maintenance update(int id, Maintenance maintenance) {
+        if (maintenance == null)
+            badRequest("maintenance record is required");
         findById(id);
         maintenance.setId(id);
         validate(maintenance);
@@ -57,6 +59,8 @@ public class MaintenanceService {
     }
 
     private void validate(Maintenance maintenance) {
+        if (maintenance == null)
+            badRequest("maintenance record is required");
         if (maintenance.getVehicleId() <= 0)
             badRequest("vehicleId is required");
         ensureVehicleExists(maintenance.getVehicleId());

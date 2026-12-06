@@ -33,6 +33,8 @@ public class VehicleService {
     }
 
     public Vehicle update(int id, Vehicle vehicle) {
+        if (vehicle == null)
+            badRequest("vehicle is required");
         findById(id);
         vehicle.setId(id);
         validate(vehicle);
@@ -50,6 +52,8 @@ public class VehicleService {
     }
 
     private void validate(Vehicle vehicle) {
+        if (vehicle == null)
+            badRequest("vehicle is required");
         if (vehicle.getBrand() == null || vehicle.getBrand().isBlank())
             badRequest("brand is required");
         if (vehicle.getModel() == null || vehicle.getModel().isBlank())

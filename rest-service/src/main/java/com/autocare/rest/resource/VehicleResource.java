@@ -35,7 +35,7 @@ public class VehicleResource {
 
     @POST
     public Response create(VehicleDto dto, @Context UriInfo uriInfo) {
-        var created = service.create(dto.toModel());
+        var created = service.create(dto == null ? null : dto.toModel());
         var location = uriInfo.getBaseUriBuilder()
             .path(VehicleResource.class)
             .path(VehicleResource.class, "findById")
@@ -46,7 +46,7 @@ public class VehicleResource {
     @PUT
     @Path("/{id}")
     public VehicleDto update(@PathParam("id") int id, VehicleDto dto) {
-        return new VehicleDto(service.update(id, dto.toModel()));
+        return new VehicleDto(service.update(id, dto == null ? null : dto.toModel()));
     }
 
     @DELETE

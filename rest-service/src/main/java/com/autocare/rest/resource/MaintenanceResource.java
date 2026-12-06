@@ -43,7 +43,7 @@ public class MaintenanceResource {
     @POST
     @Path("/maintenances")
     public Response create(MaintenanceDto dto, @Context UriInfo uriInfo) {
-        var created = service.create(dto.toModel());
+        var created = service.create(dto == null ? null : dto.toModel());
         var location = uriInfo.getBaseUriBuilder()
             .path(MaintenanceResource.class)
             .path(MaintenanceResource.class, "findById")
@@ -54,7 +54,7 @@ public class MaintenanceResource {
     @PUT
     @Path("/maintenances/{id}")
     public MaintenanceDto update(@PathParam("id") int id, MaintenanceDto dto) {
-        return new MaintenanceDto(service.update(id, dto.toModel()));
+        return new MaintenanceDto(service.update(id, dto == null ? null : dto.toModel()));
     }
 
     @DELETE
